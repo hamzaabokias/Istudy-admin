@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة Istudy</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <style>
+    :root {
+      --navy: #13294b;
+      --navy-dark: #0b192e;
+      --navy-soft: #1e3d6b;
+      --gold: #d9921a;
+      --gold-hover: #bf7e11;
+      --gold-soft: rgba(217, 146, 26, 0.14);
+      --bg: #f8f6f1;
+      --card: #ffffff;
+      --card-alt: #fcfbf8;
+      --text: #13294b;
+      --muted: #5c6778;
+      --border: #e5dfd3;
+      --danger: #c62828;
+      --danger-soft: rgba(198, 40, 40, 0.1);
+      --ok: #1b7a43;
+      --ok-soft: rgba(27, 122, 67, 0.12);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 8px 24px rgba(19, 41, 75, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 14px 48px;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-head h2,
+    .card-head h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-hover);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 1.7rem);
+      color: var(--navy);
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 70%, var(--navy-soft) 100%);
+      color: #fff;
+      border: none;
+    }
+
+    .topbar h1 {
+      color: #fff;
+    }
+
+    .topbar .user-sub {
+      color: #f3d299;
+      font-size: 13px;
+      display: block;
+      margin-top: 3px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 560px) {
+      .tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tab-btn {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--navy);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14.5px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--gold);
+      background: var(--card-alt);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      box-shadow: 0 6px 16px rgba(19, 41, 75, 0.18);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .hint {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--card-alt);
+      color: var(--navy);
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(217, 146, 26, 0.18);
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    input[type="file"] {
+      padding: 8px 10px;
+      background: #fff;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--gold);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0 16px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--card-alt);
+      border: 1px dashed var(--border);
+    }
+
+    .check-row label {
+      margin: 0;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    button.primary {
+      width: 100%;
+      padding: 12px 18px;
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    button.primary:hover {
+      background: var(--gold-hover);
+    }
+
+    button.primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    button.navy-btn {
+      width: auto;
+      padding: 9px 15px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button.navy-btn:hover {
+      background: var(--navy-soft);
+    }
+
+    button.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(198, 40, 40, 0.28);
+      width: auto;
+      padding: 7px 13px;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    button.danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    button.secondary {
+      background: #f1ede4;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      width: auto;
+      padding: 8px 14px;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    button.secondary:hover {
+      background: #e6dfd1;
+    }
+
+    .topbar button.secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .topbar button.secondary:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .form-actions button.primary {
+      flex: 1;
+    }
+
+    .list-box {
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+    }
+
+    .search-bar {
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+
+    .row-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 10px;
+      border-bottom: 1px solid #f0ece2;
+      border-radius: 10px;
+    }
+
+    .row-item:hover {
+      background: var(--card-alt);
+    }
+
+    .row-item:last-child {
+      border-bottom: none;
+    }
+
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .thumb {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #f1ede4;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .item-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .current-img-preview {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .current-img-preview img {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .saved-creds-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .saved-creds-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .msg {
+      margin-top: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      min-height: 22px;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .msg:empty {
+      padding: 0;
+      min-height: 0;
+    }
+
+    .ok {
+      color: var(--ok);
+      background: var(--ok-soft);
+    }
+
+    .err {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    hr.sep {
+      border: none;
+      border-top: 1.5px solid var(--border);
+      margin: 26px 0;
+    }
+  
+    .cur-toggle { display: inline-flex; margin-bottom: 0.45rem; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+    .cur-toggle button.cur-btn { width: auto; border: 0; border-radius: 0; padding: 0.45rem 1.1rem; background: var(--card); color: var(--navy); font-weight: 700; cursor: pointer; }
+    .cur-toggle button.cur-btn.active { background: var(--navy); color: #fff; }
+    .hint { display: block; margin-top: 0.3rem; color: var(--muted); font-size: 0.8rem; }
+    .hint.warn { color: var(--danger); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- تسجيل الدخول -->
+    <div id="login-box" class="card">
+      <div class="card-head">
+        <h2>تسجيل دخول الإدارة</h2>
+        <span class="badge-pill">Istudy Admin</span>
+      </div>
+      <form id="login-form">
+        <div class="grid">
+          <div>
+            <label for="email">البريد الإلكتروني</label>
+            <input type="email" id="email" autocomplete="email" required />
+          </div>
+          <div>
+            <label for="password">كلمة المرور</label>
+            <input type="password" id="password" autocomplete="current-password" required />
+          </div>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="remember-creds" checked />
+          <label for="remember-creds">حفظ البريد وكلمة المرور في التخزين المحلي (localStorage)</label>
+        </div>
+        <button type="submit" class="primary">دخول إلى لوحة التحكم</button>
+        <div id="login-msg" class="msg"></div>
+      </form>
+
+      <div id="saved-creds-box" class="saved-creds-box hidden">
+        <div>
+          <strong>بيانات محفوظة:</strong>
+          <span id="saved-email-label" style="color: var(--muted); font-size: 13px;"></span>
+        </div>
+        <div class="saved-creds-actions">
+          <button type="button" id="fill-creds-btn" class="navy-btn">تعبئة البيانات</button>
+          <button type="button" id="quick-login-btn" class="secondary">دخول سريع</button>
+          <button type="button" id="clear-creds-btn" class="danger">حذف المحفوظ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- لوحة التحكم -->
+    <div id="panel-box" class="hidden">
+      <div class="card topbar">
+        <div>
+          <h1>لوحة تحكم Istudy</h1>
+          <small id="user-email" class="user-sub"></small>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="logout-btn" class="secondary">تسجيل خروج</button>
+        </div>
+      </div>
+
+      <!-- التبويبات الرئيسية -->
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="menu">القائمة والمنتجات (Menu)</button>
+        <button type="button" class="tab-btn" data-tab="events">الفعاليات (Events)</button>
+        <button type="button" class="tab-btn" data-tab="general">الإعدادات العامة (General)</button>
+      </div>
+
+      <!-- تبويب Menu -->
+      <section id="tab-menu" class="card">
+        <div class="card-head">
+          <h2>إضافة صنف جديد (Categories)</h2>
+          <span class="badge-pill">الأصناف</span>
+        </div>
+        <form id="cat-form">
+          <div class="grid">
+            <div>
+              <label for="cat-id">المعرّف بالإنجليزية</label>
+              <input type="text" id="cat-id" placeholder="مثال: coffee" required />
+              <span class="hint">أحرف صغيرة وأرقام وشرطة فقط</span>
+            </div>
+            <div>
+              <label for="cat-name-ar">الاسم بالعربي</label>
+              <input type="text" id="cat-name-ar" placeholder="مثال: قهوة" required />
+            </div>
+            <div>
+              <label for="cat-name">الاسم بالإنجليزية</label>
+              <input type="text" id="cat-name" placeholder="مثال: Coffee" required />
+            </div>
+            <div>
+              <label for="cat-file">صورة الصنف (اختياري)</label>
+              <input type="file" id="cat-file" accept="image/*" />
+            </div>
+          </div>
+          <button type="submit" class="primary">حفظ الصنف</button>
+          <div id="cat-msg" class="msg"></div>
+        </form>
+        <div id="cat-list" class="list-box"></div>
+
+        <hr class="sep" />
+
+        <div class="card-head">
+          <h2 id="prod-form-title">إضافة منتج جديد (Products)</h2>
+          <span class="badge-pill">المنتجات</span>
+        </div>
+        <form id="prod-form">
+          <div class="grid">
+            <div>
+              <label for="prod-cat">الصنف</label>
+              <select id="prod-cat" required></select>
+            </div>
+            <div>
+              <label for="prod-name-ar">الاسم بالعربي</label>
+              <input type="text" id="prod-name-ar" required />
+            </div>
+            <div>
+              <label for="prod-name">الاسم بالإنجليزية</label>
+              <input type="text" id="prod-name" required />
+            </div>
+            <div>
+              <label for="prod-price" id="prod-price-label">السعر (ل.س)</label>
+              <div class="cur-toggle" role="group" aria-label="العملة">
+                <button type="button" class="cur-btn active" data-cur="SYP">ل.س</button>
+                <button type="button" class="cur-btn" data-cur="USD">$ دولار</button>
+              </div>
+              <input type="number" step="any" min="0" id="prod-price" required />
+              <small id="prod-price-hint" class="hint"></small>
+              <span class="hint">يُقسم تلقائياً على معامل السعر بالإعدادات</span>
+            </div>
+          </div>
+          <div class="grid">
+            <div>
+              <label for="prod-tag-ar">عبارة قصيرة بالعربي (Tagline AR)</label>
+              <input type="text" id="prod-tag-ar" />
+            </div>
+            <div>
+              <label for="prod-tag">عبارة قصيرة بالإنجليزية (Tagline EN)</label>
+              <input type="text" id="prod-tag" />
+            </div>
+            <div>
+              <label for="prod-file">صورة المنتج</label>
+              <input type="file" id="prod-file" accept="image/*" />
+              <div id="prod-current-img" class="current-img-preview hidden">
+                <img id="prod-current-img-thumb" src="" alt="" />
+                <span>الصورة الحالية ستبقى إذا لم تختر صورة جديدة</span>
+              </div>
+            </div>
+          </div>
+          <div class="grid">
+            <div>
+              <label for="prod-desc-ar">الوصف بالعربي</label>
+              <textarea id="prod-desc-ar"></textarea>
+            </div>
+            <div>
+              <label for="prod-desc">الوصف بالإنجليزية</label>
+              <textarea id="prod-desc"></textarea>
+            </div>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="prod-popular" />
+            <label for="prod-popular">الأكثر طلباً (Popular)</label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="prod-submit-btn" class="primary">رفع الصورة وحفظ المنتج</button>
+            <button type="button" id="prod-cancel-btn" class="secondary hidden">إلغاء التعديل</button>
+          </div>
+          <div id="prod-msg" class="msg"></div>
+        </form>
+
+        <div class="search-bar">
+          <input type="search" id="prod-search" placeholder="ابحث عن منتج بالاسم العربي أو الإنجليزي أو الصنف..." />
+        </div>
+        <div id="prod-list" class="list-box"></div>
+      </section>
+
+      <!-- تبويب Events -->
+      <section id="tab-events" class="card hidden">
+        <div class="card-head">
+          <h2>إضافة فعالية جديدة (Events)</h2>
+          <span class="badge-pill">الفعاليات</span>
+        </div>
+        <form id="event-form">
+          <div class="grid">
+            <div>
+              <label for="ev-title-ar">العنوان بالعربي</label>
+              <input type="text" id="ev-title-ar" required />
+            </div>
+            <div>
+              <label for="ev-title">العنوان بالإنجليزية</label>
+              <input type="text" id="ev-title" required />
+            </div>
+            <div>
+              <label for="ev-date">التاريخ</label>
+              <input type="date" id="ev-date" />
+            </div>
+            <div>
+              <label for="ev-time">الوقت</label>
+              <input type="text" id="ev-time" placeholder="مثال: 20:00" />
+            </div>
+          </div>
+          <div class="grid">
+            <div>
+              <label for="ev-desc-ar">الوصف بالعربي</label>
+              <textarea id="ev-desc-ar"></textarea>
+            </div>
+            <div>
+              <label for="ev-desc">الوصف بالإنجليزية</label>
+              <textarea id="ev-desc"></textarea>
+            </div>
+            <div>
+              <label for="ev-file">صورة الفعالية (اختياري)</label>
+              <input type="file" id="ev-file" accept="image/*" />
+            </div>
+          </div>
+          <button type="submit" class="primary">حفظ الفعالية</button>
+          <div id="ev-msg" class="msg"></div>
+        </form>
+        <div id="ev-list" class="list-box"></div>
+      </section>
+
+      <!-- تبويب General (Config) -->
+      <section id="tab-general" class="card hidden">
+        <div class="card-head">
+          <h2>الإعدادات العامة (Config)</h2>
+          <span class="badge-pill">إعدادات الموقع</span>
+        </div>
+        <form id="cfg-form">
+          <div class="grid">
+            <div>
+              <label for="cfg-brand">اسم العلامة التجارية (Brand)</label>
+              <input type="text" id="cfg-brand" />
+            </div>
+            <div>
+              <label for="cfg-lang">اللغة الافتراضية</label>
+              <select id="cfg-lang">
+                <option value="ar">ar (العربية)</option>
+                <option value="en">en (الإنجليزية)</option>
+              </select>
+            </div>
+            <div>
+              <label for="cfg-wa">رقم الواتساب</label>
+              <input type="text" id="cfg-wa" placeholder="مثال: 9639..." />
+            </div>
+            <div>
+              <label for="cfg-tables">عدد الطاولات</label>
+              <input type="number" id="cfg-tables" />
+            </div>
+          </div>
+          <div class="grid">
+            <div>
+              <label for="cfg-insta">رابط إنستغرام</label>
+              <input type="text" id="cfg-insta" />
+            </div>
+            <div>
+              <label for="cfg-msg-url">رابط ماسنجر (احتياطي)</label>
+              <input type="text" id="cfg-msg-url" />
+            </div>
+            <div>
+              <label for="cfg-open">وقت الفتح</label>
+              <input type="text" id="cfg-open" placeholder="08:00" />
+            </div>
+            <div>
+              <label for="cfg-close">وقت الإغلاق</label>
+              <input type="text" id="cfg-close" placeholder="00:00" />
+            </div>
+          </div>
+          <div class="grid">
+            <div>
+              <label for="cfg-fb">رابط فيسبوك</label>
+              <input type="text" id="cfg-fb" />
+            </div>
+            <div>
+              <label for="cfg-addr-ar">العنوان بالعربي</label>
+              <input type="text" id="cfg-addr-ar" />
+            </div>
+            <div>
+              <label for="cfg-addr-en">العنوان بالإنجليزية</label>
+              <input type="text" id="cfg-addr-en" />
+            </div>
+          </div>
+          <div class="grid">
+            <div>
+              <label for="cfg-lat">خط العرض (Lat)</label>
+              <input type="number" step="any" id="cfg-lat" />
+            </div>
+            <div>
+              <label for="cfg-lng">خط الطول (Lng)</label>
+              <input type="number" step="any" id="cfg-lng" />
+            </div>
+            <div>
+              <label for="cfg-map-url">رابط الخريطة (Map URL)</label>
+              <input type="text" id="cfg-map-url" />
+            </div>
+            <div>
+              <label for="cfg-divider">معامل تقسيم السعر (Divider)</label>
+              <input type="number" step="any" id="cfg-divider" />
+            </div>
+            <div>
+              <label for="cfg-usd-rate">سعر الدولار (ليرة سورية لكل 1$)</label>
+              <input type="number" step="any" min="0" id="cfg-usd-rate" />
+              <small class="hint">المنتجات المسعّرة بالدولار بتنضرب بهالرقم وبتظهر للزبون بالليرة.</small>
+            </div>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="cfg-show-old" />
+            <label for="cfg-show-old">إظهار السعر القديم (Show Old Price)</label>
+          </div>
+          <button type="submit" class="primary">حفظ الإعدادات</button>
+          <div id="cfg-msg" class="msg"></div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script src="./admin.js"></script>
+</body>
+</html>
