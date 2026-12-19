@@ -2,6 +2,6 @@
   "name": "istudy-admin",
   "compatibility_date": "2026-12-13",
   "assets": {
-    "directory": ""
+    "directory": "./"
   }
 }

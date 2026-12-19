@@ -27,6 +27,9 @@
   // حالة تعديل المنتج الحالي (null عند الإضافة، أو معرف المنتج عند التعديل)
   var editingProductId = null;
   var editingProductRecord = null;
+  // حالة تعديل الصنف (null = إضافة)
+  var editingCatId = null;
+  var editingCatRecord = null;
   // عملة سعر المنتج بالنموذج: "SYP" (افتراضي) أو "USD"
   var priceCur = "SYP";
 
@@ -288,6 +291,42 @@
   });
 
   /* ---------- Categories ---------- */
+  function resetCatForm() {
+    editingCatId = null;
+    editingCatRecord = null;
+    $("cat-form").reset();
+    $("cat-id").disabled = false;
+    $("cat-form-title").textContent = "إضافة صنف جديد (Categories)";
+    $("cat-submit-btn").textContent = "حفظ الصنف";
+    $("cat-cancel-btn").classList.add("hidden");
+    $("cat-img-box").classList.add("hidden");
+    $("cat-img-hint").textContent = "";
+  }
+
+  function startEditCat(c) {
+    editingCatId = c.id;
+    editingCatRecord = c;
+    $("cat-form").reset();
+    $("cat-id").value = c.id;
+    $("cat-id").disabled = true; // المعرّف مرتبط بالمنتجات، ما بينغيّر
+    $("cat-name-ar").value = c.name_ar || "";
+    $("cat-name").value = c.name || "";
+    var has = !!c.image;
+    $("cat-img-box").classList.toggle("hidden", !has);
+    if (has) $("cat-img-preview").src = c.image;
+    $("cat-img-hint").textContent = has ? "اختار صورة جديدة إذا بدك تبدّل الحالية" : "";
+    $("cat-form-title").textContent = "تعديل الصنف: " + c.id;
+    $("cat-submit-btn").textContent = "حفظ التعديلات";
+    $("cat-cancel-btn").classList.remove("hidden");
+    setMsg("cat-msg", "", false);
+    $("cat-form").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  $("cat-cancel-btn").addEventListener("click", function () {
+    resetCatForm();
+    setMsg("cat-msg", "", false);
+  });
+
   function loadCategories() {
     api("GET", "/rest/v1/categories?select=*&order=id.asc", null, false, function (err, rows) {
       if (err) return;
@@ -333,7 +372,18 @@
             }
           });
         });
-        row.appendChild(del);
+        var edit = document.createElement("button");
+        edit.type = "button";
+        edit.className = "secondary";
+        edit.textContent = "تعديل";
+        edit.addEventListener("click", function () {
+          startEditCat(c);
+        });
+        var acts = document.createElement("div");
+        acts.className = "row-actions";
+        acts.appendChild(edit);
+        acts.appendChild(del);
+        row.appendChild(acts);
         box.appendChild(row);
       });
     });
@@ -341,13 +391,30 @@
 
   $("cat-form").addEventListener("submit", function (e) {
     e.preventDefault();
-    if (!/^[a-z0-9_-]+$/.test($("cat-id").value.trim())) {
+    var isEditCat = editingCatId !== null;
+    if (!isEditCat && !/^[a-z0-9_-]+$/.test($("cat-id").value.trim())) {
       return setMsg("cat-msg", "المعرّف: أحرف إنجليزية صغيرة وأرقام و - و _ فقط", true);
     }
     setMsg("cat-msg", "جاري الحفظ...", false);
     var file = $("cat-file").files[0];
     uploadFile("categories", file, function (upErr, imgUrl) {
       if (upErr) return setMsg("cat-msg", upErr, true);
+      if (isEditCat) {
+        var prev = (editingCatRecord && editingCatRecord.image) || null;
+        var img = imgUrl || ($("cat-img-remove").checked ? null : prev);
+        return api(
+          "PATCH",
+          "/rest/v1/categories?id=eq." + encodeURIComponent(editingCatId),
+          { name_ar: $("cat-name-ar").value.trim(), name: $("cat-name").value.trim(), image: img },
+          false,
+          function (err) {
+            if (err) return setMsg("cat-msg", err, true);
+            resetCatForm();
+            setMsg("cat-msg", "تم تحديث الصنف بنجاح", false);
+            loadCategories();
+          },
+        );
+      }
       api(
         "POST",
         "/rest/v1/categories",

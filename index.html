@@ -529,7 +529,7 @@
       <!-- تبويب Menu -->
       <section id="tab-menu" class="card">
         <div class="card-head">
-          <h2>إضافة صنف جديد (Categories)</h2>
+          <h2 id="cat-form-title">إضافة صنف جديد (Categories)</h2>
           <span class="badge-pill">الأصناف</span>
         </div>
         <form id="cat-form">
@@ -550,9 +550,20 @@
             <div>
               <label for="cat-file">صورة الصنف (اختياري)</label>
               <input type="file" id="cat-file" accept="image/*" />
+              <div id="cat-img-box" class="hidden"><div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+                <img id="cat-img-preview" class="thumb" alt="" />
+                <label style="margin:0;display:flex;align-items:center;gap:6px;">
+                  <input type="checkbox" id="cat-img-remove" style="width:auto;" /> إزالة الصورة الحالية
+                </label>
+              </div>
+              </div>
+              <span class="hint" id="cat-img-hint"></span>
             </div>
           </div>
-          <button type="submit" class="primary">حفظ الصنف</button>
+          <div class="form-actions">
+            <button type="submit" id="cat-submit-btn" class="primary">حفظ الصنف</button>
+            <button type="button" id="cat-cancel-btn" class="secondary hidden">إلغاء التعديل</button>
+          </div>
           <div id="cat-msg" class="msg"></div>
         </form>
         <div id="cat-list" class="list-box"></div>
